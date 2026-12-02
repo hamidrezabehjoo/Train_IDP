@@ -1,0 +1,59 @@
+seed: 1
+
+data:
+  train_files:
+    - data/replica_1.npz
+    - data/replica_2.npz
+    - data/replica_3.npz
+    - data/replica_4.npz
+  validation_files:
+    - data/replica_5.npz
+  sequence: MDVFMKGLSKAKEGVVAAAEKTKQGVAEAAGKTKEGVLYVGSKTKEGVVHGVATVAEKTKEQVTNVGGAVVTGVTAVAQKTVEGAGSIAAATGFVKKDQLGKNEEGAPQEGILEDMPVDPDNEAYEMPSEEGYQDYEPEA
+  coordinate_scale: null  # Computed from training replicas only; physical input unit is nm.
+
+model:
+  max_residues: 140
+  hidden_dim: 256
+  layers: 8
+  rbf_dim: 32
+  rbf_max: 6.0
+  aa_types: 20
+
+vp_sde:
+  beta_min: 0.1
+  beta_max: 20.0
+  T: 1.0
+  eps: 0.00001
+
+training:
+  output_dir: runs/asyn_vpsde_seed1
+  steps: 200000
+  batch_size: 16
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  ema_decay: 0.999
+  amp: true
+  log_every: 1000
+  validate_every: 5000
+  validation_batches: 16
+  save_steps: [50000, 100000, 200000]
+
+sampling:
+  sampler: reverse_sde
+  steps: 1000
+  batch_size: 16
+  final_denoise: true
+  time_grid: geometric
+
+validation:
+  samples: 4096
+  steps: 250
+  batch_size: 16
+  final_denoise: true
+  time_grid: geometric
+
+evaluation:
+  contact_cutoff_nm: 0.8
+  min_sequence_separation: 12
+  bootstrap: 200

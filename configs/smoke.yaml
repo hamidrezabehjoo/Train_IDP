@@ -1,0 +1,54 @@
+seed: 7
+
+data:
+  train_files: [smoke_data/replica_1.npz, smoke_data/replica_2.npz, smoke_data/replica_3.npz, smoke_data/replica_4.npz]
+  validation_files: [smoke_data/replica_5.npz]
+  sequence: MDVFMKGLSKAKEGVV
+  coordinate_scale: null
+
+model:
+  max_residues: 140
+  hidden_dim: 32
+  layers: 2
+  rbf_dim: 8
+  rbf_max: 6.0
+  aa_types: 20
+
+vp_sde:
+  beta_min: 0.1
+  beta_max: 20.0
+  T: 1.0
+  eps: 0.00001
+
+training:
+  output_dir: smoke_run
+  steps: 4
+  batch_size: 2
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  ema_decay: 0.999
+  amp: false
+  log_every: 1
+  validate_every: 2
+  validation_batches: 1
+  save_steps: [2, 4, 6]
+
+sampling:
+  sampler: reverse_sde
+  steps: 20
+  batch_size: 2
+  final_denoise: true
+  time_grid: uniform  # Mechanical smoke test only; accuracy tests use geometric spacing.
+
+validation:
+  samples: 8
+  steps: 20
+  batch_size: 2
+  final_denoise: true
+  time_grid: uniform
+
+evaluation:
+  contact_cutoff_nm: 0.8
+  min_sequence_separation: 4
+  bootstrap: 10

@@ -1,0 +1,23 @@
+{
+  "contact_cutoff_nm": 0.8,
+  "contact_upper_thresholds": {
+    "p95": 24.0,
+    "p97": 28.0,
+    "p99": 35.0
+  },
+  "definition": "C(x) counts pairs with |i-j|>=min_sequence_separation and distance<contact_cutoff_nm; upper tails are compact.",
+  "min_sequence_separation": 12,
+  "n_residues": 140,
+  "rg_lower_thresholds_nm": {
+    "p1": 2.3691769313812254,
+    "p2": 2.476388635635376,
+    "p5": 2.6438031673431395
+  },
+  "source_files": [
+    "data/replica_1.npz",
+    "data/replica_2.npz",
+    "data/replica_3.npz",
+    "data/replica_4.npz",
+    "data/replica_5.npz"
+  ]
+}
